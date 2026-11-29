@@ -1,56 +1,82 @@
 (function () {
-  var navLinks = document.querySelectorAll('.nav-link');
+  var navLinks = document.querySelectorAll('.nav-link, .brand');
   var panels = document.querySelectorAll('.panel');
-  var sidebar = document.getElementById('sidebar');
-  var menuToggle = document.getElementById('menuToggle');
-  var overlay = document.getElementById('overlay');
-  var validIds = Array.prototype.map.call(panels, function (p) { return p.id; });
+  var navMenu = document.getElementById('navMenu');
+  var navToggler = document.getElementById('navToggler');
+  var themeToggle = document.getElementById('themeToggle');
+  var validIds = Array.prototype.map.call(panels, function (p) { return p.getAttribute('data-panel'); });
+
+  var TITLES = {
+    'about': 'Isadora Salles',
+    'publications': 'Publications | Isadora Salles',
+    'cv': 'CV | Isadora Salles',
+    'outside-work': 'Outside Work | Isadora Salles'
+  };
+
+  // Old addresses keep working: #research, #education, #hobbies/forro, etc.
+  var LEGACY = {
+    'research': 'publications',
+    'education': 'cv',
+    'experience': 'cv',
+    'hobbies': 'outside-work',
+    'contact': 'about',
+    'sobre': 'about',
+    'educacao': 'cv',
+    'publicacoes': 'publications',
+    'contato': 'about'
+  };
 
   function closeMenu() {
-    sidebar.classList.remove('open');
+    if (navMenu) navMenu.classList.remove('open');
+    if (navToggler) navToggler.setAttribute('aria-expanded', 'false');
   }
 
   function showSection(id, updateHash) {
-    var fullId = id || 'about';
-    var parts = fullId.split('/');
+    var parts = (id || 'about').split('/');
+    if (LEGACY[parts[0]]) {
+      parts[0] = LEGACY[parts[0]];
+      if (parts[0] === 'cv' || parts[0] === 'about' || parts[0] === 'publications') { parts = [parts[0]]; }
+    }
     var topId = parts[0];
 
     if (validIds.indexOf(topId) === -1) {
       topId = 'about';
-      fullId = 'about';
       parts = ['about'];
     }
+    var fullId = parts.join('/');
 
     panels.forEach(function (p) {
-      p.classList.toggle('active', p.id === topId);
+      p.classList.toggle('active', p.getAttribute('data-panel') === topId);
     });
     navLinks.forEach(function (l) {
-      l.classList.toggle('active', l.getAttribute('data-target') === topId);
+      l.classList.toggle('active', l.classList.contains('nav-link') && l.getAttribute('data-target') === topId);
     });
+    document.body.classList.toggle('on-about', topId === 'about');
+    document.title = TITLES[topId] || 'Isadora Salles';
 
-    if (topId === 'hobbies') {
-      var hobbiesView = 'main';
+    if (topId === 'outside-work') {
+      var view = 'main';
       if (parts[1] === 'travel') {
-        hobbiesView = parts[2] ? 'travel-detail' : 'travel-list';
+        view = parts[2] ? 'travel-detail' : 'travel-list';
       } else if (parts[1] === 'forro') {
-        hobbiesView = parts[2] === 'red-necklace-exam' ? 'forro-red-exam' : (parts[2] ? 'forro-detail' : 'forro-list');
+        view = parts[2] === 'red-necklace-exam' ? 'forro-red-exam' : (parts[2] ? 'forro-detail' : 'forro-list');
       }
-      document.querySelectorAll('#hobbies .hobbies-view').forEach(function (v) {
-        v.classList.toggle('active', v.getAttribute('data-view') === hobbiesView);
+      document.querySelectorAll('[data-panel="outside-work"] .hobbies-view').forEach(function (v) {
+        v.classList.toggle('active', v.getAttribute('data-view') === view);
       });
     }
 
-    if (updateHash !== false) {
-      history.replaceState(null, '', '#' + fullId);
+    if (updateHash !== false && location.hash.replace('#', '') !== fullId) {
+      history.pushState(null, '', '#' + fullId);
     }
     closeMenu();
-    document.getElementById('content').scrollTo(0, 0);
     window.scrollTo(0, 0);
   }
 
-  navLinks.forEach(function (link) {
-    link.addEventListener('click', function () {
-      showSection(link.getAttribute('data-target'));
+  document.querySelectorAll('[data-target]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      showSection(el.getAttribute('data-target'));
     });
   });
 
@@ -61,17 +87,26 @@
     });
   });
 
-  if (menuToggle) {
-    menuToggle.addEventListener('click', function () {
-      sidebar.classList.toggle('open');
+  if (navToggler) {
+    navToggler.addEventListener('click', function () {
+      var open = navMenu.classList.toggle('open');
+      navToggler.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
 
-  if (overlay) {
-    overlay.addEventListener('click', closeMenu);
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
   }
 
   window.addEventListener('hashchange', function () {
+    showSection(location.hash.replace('#', ''), false);
+  });
+  window.addEventListener('popstate', function () {
     showSection(location.hash.replace('#', ''), false);
   });
 
@@ -79,7 +114,7 @@
   showSection(initial, false);
 })();
 
-// ---------- travel gallery lightbox ----------
+// ---------- photo galleries lightbox ----------
 (function () {
   var lightbox = document.getElementById('lightbox');
   if (!lightbox) return;

@@ -5,256 +5,190 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isadora Salles</title>
-<meta name="description" content="Isadora Salles — MSc student in Computer Science at UFMG. Research, publications and a bit about life outside the lab.">
+<meta name="description" content="Isadora Salles. MSc in Computer Science at UFMG and Data Scientist at Kunumi. Research, publications and a bit about life outside work.">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+<link rel="icon" type="image/png" href="favicon.png?v=1">
+<link rel="apple-touch-icon" href="favicon.png?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css?v=20261129c">
 </head>
 <body>
 
-<div class="app">
-
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-top">
-      <img src="images/user1.jpeg" alt="Isadora Salles" class="avatar">
-      <h1 class="name">Isadora Salles</h1>
-      <p class="tagline">MSc in Computer Science<br>Data Scientist at Kunumi</p>
-    </div>
-
-    <nav class="nav" id="nav">
-      <button class="nav-link" data-target="about">About</button>
-      <button class="nav-link" data-target="education">Education</button>
-      <button class="nav-link" data-target="experience">Experience</button>
-      <button class="nav-link" data-target="research">Research</button>
-      <button class="nav-link" data-target="hobbies">Outside Work</button>
-      <button class="nav-link" data-target="contact">Contact</button>
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="#about" data-target="about"><span class="fw-bold">Isadora</span> Salles</a>
+    <button class="nav-toggler" id="navToggler" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav-menu" id="navMenu">
+      <a class="nav-link" href="#about" data-target="about">About</a>
+      <a class="nav-link" href="#publications" data-target="publications">Publications</a>
+      <a class="nav-link" href="#cv" data-target="cv">CV</a>
+      <a class="nav-link" href="#outside-work" data-target="outside-work">Outside Work</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme"><span class="icon-sun"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg></span><span class="icon-moon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
     </nav>
+  </div>
+</header>
 
-    <div class="sidebar-social">
-      <a class="icon-badge" href="https://github.com/isadorasalles" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-      <a class="icon-badge" href="https://www.linkedin.com/in/isadora-salles-b8942016b/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .51.53 0 1.18 0h13.65C15.47 0 16 .51 16 1.15v13.7c0 .64-.53 1.15-1.18 1.15H1.18C.53 16 0 15.49 0 14.85V1.15zM4.94 13.4V6.17H2.54v7.23h2.4zM3.74 5.19c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zM13.55 13.4V9.35c0-2.22-1.19-3.25-2.77-3.25-1.28 0-1.85.7-2.16 1.19v-1.02h-2.4c.03.68 0 7.23 0 7.23h2.4V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.24-.88.87 0 1.22.66 1.22 1.63v3.88h2.39z"/></svg></a>
-      <a class="icon-badge" href="https://scholar.google.com/citations?user=NpixF2MAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L4.24 12 12 7.5l7.76 4.5L12 16.5zM5 13.18v4.34c0 1.1 3.14 2.48 7 2.48s7-1.38 7-2.48v-4.34l-7 3.82-7-3.82z"/></svg></a>
-    </div>
-  </aside>
-
-  <div class="overlay" id="overlay"></div>
-
-  <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span></button>
-
-  <main class="content" id="content">
+<main class="page" id="content">
+  <div class="container">
 
     <!-- ============ ABOUT ============ -->
-    <section id="about" class="panel">
-      <p class="eyebrow">About</p>
-      <h2 class="section-heading">Hello there!</h2>
-      <p class="section-sub">Kunumi Institute · Federal University of Minas Gerais (UFMG)</p>
-
-      <div class="card plain">
-        <p>I hold a Master of Science degree in Computer Science from the <a href="https://www.ufmg.br/international/about-the-ufmg/" target="_blank" rel="noopener">Federal University of Minas Gerais (UFMG)</a>, a public university in Brazil, completed in November 2025 at the Social Computing Laboratory (LoCuS), under the guidance of <a href="https://homepages.dcc.ufmg.br/~fabricio/" target="_blank" rel="noopener">Prof. Doc. Fabrício Benevenuto</a>.</p>
-        <p>I currently work as a Data Scientist at <a href="https://www.kunumi.com/br" target="_blank" rel="noopener">Kunumi</a>, applying machine learning and data science to real-world problems.</p>
-        <p>My research interests remain in Computational Social Science, Machine Learning and AI for Social Good.</p>
-        <p>If you want, you can reach me by <a href="mailto:isadora.alves.salles@gmail.com">email</a>, or check the <a href="#contact" data-goto="contact">Contact</a> section.</p>
+    <section data-panel="about" class="panel">
+      <div class="profile">
+        <img src="images/user1.jpeg" alt="Isadora Salles">
       </div>
 
-      <div class="btn-row">
-        <a class="btn" href="CV_Isadora.pdf" target="_blank" rel="nofollow noopener">Download CV</a>
+      <h1 class="post-title"><span class="fw-bold">Isadora</span> Salles</h1>
+      <p class="post-description">Kunumi Institute &middot; Federal University of Minas Gerais (UFMG)</p>
+
+      <p>I hold a Master of Science degree in Computer Science from the <a href="https://www.ufmg.br/international/about-the-ufmg/" target="_blank" rel="noopener">Federal University of Minas Gerais (UFMG)</a>, a public university in Brazil, completed in November 2025 at the Social Computing Laboratory (LoCuS), under the guidance of Professor <a href="https://homepages.dcc.ufmg.br/~fabricio/" target="_blank" rel="noopener">Fabr&iacute;cio Benevenuto</a>. My thesis focused on explainable hate speech detection in Brazilian Portuguese, including the creation of <a href="https://aclanthology.org/2025.coling-main.446/" target="_blank" rel="noopener">HateBRXplain</a>, a benchmark dataset with human-annotated rationales.</p>
+      <p>I currently work as a Data Scientist at <a href="https://www.kunumi.com/br" target="_blank" rel="noopener">Kunumi</a>, where I apply machine learning to financial problems such as credit risk, collections, wage prediction and advance billing. Currently working on foundation models for sequential financial data.</p>
+      <p>My research interests remain in Computational Social Science, Natural Language Processing, Machine Learning and AI for Social Good.</p>
+      <p>If you want, you can reach me by <a href="mailto:isadora.alves.salles@gmail.com">email</a>, or find me on the links below.</p>
+
+      <h2 class="section-title clear">News</h2>
+      <ul class="news-list">
+        <li><span class="news-date">Nov 7, 2025</span><span class="news-text">Defended my Master&rsquo;s thesis at UFMG! &#127881;</span></li>
+        <li><span class="news-date">Feb 17, 2025</span><span class="news-text">Started working at <a href="https://www.kunumi.com/br" target="_blank" rel="noopener">Kunumi</a></span></li>
+        <li><span class="news-date">Nov 29, 2024</span><span class="news-text"><a href="https://aclanthology.org/2025.coling-main.446/" target="_blank" rel="noopener">Paper accepted at COLING</a></span></li>
+      </ul>
+
+      <h2 class="section-title clear">Selected Publications</h2>
+      <div class="publications">
+          <div class="pub-year">
+            <h2 class="year">2025</h2>
+            <ol class="bibliography">
+            <li class="pub"><div class="pub-abbr"><abbr>COLING</abbr></div><div class="pub-body"><div class="title">HateBRXplain: A Benchmark Dataset with Human-Annotated Rationales for Explainable Hate Speech Detection in Brazilian Portuguese</div><div class="author"><em class="me">I. Salles</em>, F. Vargas, F. Benevenuto</div><div class="periodical"><em>Proceedings of the 31st International Conference on Computational Linguistics (COLING), 2025</em></div><div class="links"><a class="btn-sm" href="https://aclanthology.org/2025.coling-main.446/" target="_blank" rel="noopener">Link</a><a class="btn-sm" href="https://github.com/isadorasalles/HateBRXplain" target="_blank" rel="noopener">Code</a></div></div></li>
+            </ol>
+          </div>
+          <div class="pub-year">
+            <h2 class="year">2024</h2>
+            <ol class="bibliography">
+            <li class="pub"><div class="pub-abbr"><abbr>AIED</abbr></div><div class="pub-body"><div class="title">Interpret3C: Interpretable Student Clustering Through Individualized Feature Selection</div><div class="author"><em class="me">I. Salles</em>, P. Mejia-Domenzain, V. Swamy, J. Blackwell, T. Käser</div><div class="periodical"><em>International Conference on Artificial Intelligence in Education, 2024</em></div><div class="links"><a class="btn-sm" href="https://doi.org/10.1007/978-3-031-64315-6_35" target="_blank" rel="noopener">Link</a><a class="btn-sm" href="https://github.com/epfl-ml4ed/interpretable-clustering" target="_blank" rel="noopener">Code</a></div></div></li>
+            <li class="pub"><div class="pub-abbr"><abbr>FEVER</abbr></div><div class="pub-body"><div class="title">Improving Explainable Fact-Checking via Sentence-Level Factual Reasoning</div><div class="author">F. Vargas, <em class="me">I. Salles</em>, D. Alves, A. Agrawal, T. A. S. Pardo, F. Benevenuto</div><div class="periodical"><em>Proceedings of the Seventh Fact Extraction and VERification Workshop (FEVER), 2024</em></div><div class="links"><a class="btn-sm" href="https://doi.org/10.18653/v1/2024.fever-1.23" target="_blank" rel="noopener">Link</a></div></div></li>
+            </ol>
+          </div>
       </div>
+      <p class="more-link"><a href="#publications" data-goto="publications">See all publications &rarr;</a></p>
 
-      <div class="about-gallery-scroll">
-        <button data-full="images/about/about-defense-cake.jpg" data-caption="Master's defense — November 7, 2025"><img src="images/about/about-defense-cake.jpg" alt="Cake celebrating my Master's degree" loading="lazy"></button>
-        <button data-full="images/about/about-defense-flowers.jpg" data-caption="Master's defense — November 7, 2025"><img src="images/about/about-defense-flowers.jpg" alt="Holding flowers after my Master's defense" loading="lazy"></button>
-        <button data-full="images/about/about-talk.jpg" data-caption="Master's defense — November 7, 2025"><img src="images/about/about-talk.jpg" alt="Giving a talk at my Master's defense" loading="lazy"></button>
-        <button data-full="images/about/about-defense-presenting.jpg" data-caption="Master's defense — November 7, 2025"><img src="images/about/about-defense-presenting.jpg" alt="Presenting my Master's defense" loading="lazy"></button>
-        <button data-full="images/about/about-poster-hatebrxplain.jpg" data-caption="COLING — January 2025, Abu Dhabi, UAE — presenting the paper “HateBRXplain: A Benchmark Dataset with Human-Annotated Rationales for Explainable Hate Speech Detection in Brazilian Portuguese”"><img src="images/about/about-poster-hatebrxplain.jpg" alt="Presenting the HateBRXplain poster at COLING 2025" loading="lazy"></button>
-        <button data-full="images/about/about-conf-abudhabi.jpg" data-caption="COLING — January 2025, Abu Dhabi, UAE — presenting the paper “HateBRXplain: A Benchmark Dataset with Human-Annotated Rationales for Explainable Hate Speech Detection in Brazilian Portuguese”"><img src="images/about/about-conf-abudhabi.jpg" alt="At COLING 2025, Abu Dhabi" loading="lazy"></button>
-        <button data-full="images/about/about-badge-coling.jpg" data-caption="COLING — January 2025, Abu Dhabi, UAE — presenting the paper “HateBRXplain: A Benchmark Dataset with Human-Annotated Rationales for Explainable Hate Speech Detection in Brazilian Portuguese”"><img src="images/about/about-badge-coling.jpg" alt="COLING 2025 Abu Dhabi badge" loading="lazy"></button>
-        <button data-full="images/about/about-award-group.jpg" data-caption="AIED — July 2024, Recife, Brazil — Best Late Breaking Results Award for “Interpret3C: Interpretable Student Clustering Through Individualized Feature Selection”"><img src="images/about/about-award-group.jpg" alt="Receiving the Best Late Breaking Results Award at AIED 2024" loading="lazy"></button>
-        <button data-full="images/about/about-poster-interpret3c.jpg" data-caption="AIED — July 2024, Recife, Brazil — presenting the paper “Interpret3C: Interpretable Student Clustering Through Individualized Feature Selection”"><img src="images/about/about-poster-interpret3c.jpg" alt="Presenting the Interpret3C poster at AIED 2024" loading="lazy"></button>
-        <button data-full="images/about/about-badge-aied.jpg" data-caption="AIED — July 2024, Recife, Brazil — presenting the paper “Interpret3C: Interpretable Student Clustering Through Individualized Feature Selection”"><img src="images/about/about-badge-aied.jpg" alt="AIED 2024 Recife attendee badge" loading="lazy"></button>
-      </div>
-    </section>
 
-    <!-- ============ EDUCATION ============ -->
-    <section id="education" class="panel">
-      <p class="eyebrow">Education</p>
-      <h2 class="section-heading">Education</h2>
-      <p class="section-sub">Academic background</p>
-
-      <div class="card">
-        <h3>MSc in Computer Science</h3>
-        <span class="meta">Federal University of Minas Gerais (UFMG) — under the supervision of Prof. Doc. Fabrício Benevenuto</span>
-        <span class="meta">Mar 2022 – Nov 2025</span>
-      </div>
-
-      <div class="card">
-        <h3>BSc in Computer Science</h3>
-        <span class="meta">Federal University of Minas Gerais (UFMG)</span>
-        <span class="meta">Aug 2017 – Feb 2022</span>
-      </div>
-
-      <div class="card">
-        <h3>Electronics Technician</h3>
-        <span class="meta">Federal Center for Technological Education of Minas Gerais (CEFET-MG)</span>
-        <span class="meta">High School + technical course in Electronics</span>
-        <span class="meta">2014 – 2016</span>
-      </div>
-    </section>
-
-    <!-- ============ EXPERIENCE ============ -->
-    <section id="experience" class="panel">
-      <p class="eyebrow">Experience</p>
-      <h2 class="section-heading">Work &amp; Academic Experience</h2>
-      <p class="section-sub">Research and industry positions</p>
-
-      <div class="card">
-        <h3>Research Intern</h3>
-        <span class="meta">Swiss Federal Institute of Technology Lausanne (EPFL)</span>
-        <span class="meta">Jul 2023 – Sept 2023</span>
-        <details class="exp-details">
-          <summary><span class="label-more">Read more</span><span class="label-less">Read less</span></summary>
-          <p>I collaborated with the <a href="https://www.epfl.ch/labs/ml4ed/" target="_blank" rel="noopener">Machine Learning for Education (ML4ED)</a> laboratory on a project that centered around enhancing the explainability of clustering. In this project, we leveraged student data to cluster their behaviors effectively. Our approach involved employing a discriminator neural network with a rigorous sparsity criterion to dynamically select a subset of crucial features for each student. Subsequently, we conducted experiments using clustering techniques on this reduced feature set and evaluated the interpretability of the resulting clusters. This work resulted in the paper &ldquo;Interpret3C: Interpretable Student Clustering Through Individualized Feature Selection,&rdquo; written during this research internship in collaboration with ML4ED laboratory.</p>
-        </details>
-      </div>
-
-      <div class="card">
-        <h3>Research Intern</h3>
-        <span class="meta">Max Planck Institute for Software Systems (MPI-SWS)</span>
-        <span class="meta">Aug 2022 – Jan 2023</span>
-        <details class="exp-details">
-          <summary><span class="label-more">Read more</span><span class="label-less">Read less</span></summary>
-          <p>I conducted research in the field of Reinforcement Learning, specifically focused on detecting misinformation. This research was carried out in collaboration with the <a href="https://machineteaching.mpi-sws.org/" target="_blank" rel="noopener">Machine Teaching Group</a> at the Max Planck Institute for Software Systems (MPI-SWS) under the guidance of Adish Singla.</p>
-        </details>
-      </div>
-
-      <div class="card">
-        <h3>Undergraduate Research Assistant</h3>
-        <span class="meta">Federal University of Minas Gerais (UFMG)</span>
-        <span class="meta">Jan 2021 – Feb 2022</span>
-        <details class="exp-details">
-          <summary><span class="label-more">Read more</span><span class="label-less">Read less</span></summary>
-          <p>Research in Explainable Machine Learning for Fake News Detection and Polarization on Social Media under professor Fabrício Benevenuto.</p>
-        </details>
-      </div>
-
-      <div class="card">
-        <h3>Software Engineer Intern</h3>
-        <span class="meta">Mobile Solution Technology</span>
-        <span class="meta">Oct 2020 – Sept 2021</span>
-        <details class="exp-details">
-          <summary><span class="label-more">Read more</span><span class="label-less">Read less</span></summary>
-          <p>I have been involved in the development of optical character recognition (OCR) software using computer vision techniques.</p>
-        </details>
-      </div>
-
-      <div class="card">
-        <h3>Undergraduate Research Assistant</h3>
-        <span class="meta">Federal University of Minas Gerais (UFMG)</span>
-        <span class="meta">Apr 2018 – Jan 2021</span>
-        <details class="exp-details">
-          <summary><span class="label-more">Read more</span><span class="label-less">Read less</span></summary>
-          <p>I have gained experience in the field of Data Science and Machine Learning under the guidance of Professor Gisele Lobo Pappa. During this time, I have had the opportunity to work on projects in collaboration with the Brazil Ministry of Health and the Public Ministry of Minas Gerais.</p>
-        </details>
+      <div class="social">
+        <a class="social-icon" href="mailto:isadora.alves.salles@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></a>
+<a class="social-icon" href="https://scholar.google.com/citations?user=NpixF2MAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L4.24 12 12 7.5l7.76 4.5L12 16.5zM5 13.18v4.34c0 1.1 3.14 2.48 7 2.48s7-1.38 7-2.48v-4.34l-7 3.82-7-3.82z"/></svg></a>
+<a class="social-icon" href="https://github.com/isadorasalles" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+<a class="social-icon" href="https://www.linkedin.com/in/isadora-salles-b8942016b/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .51.53 0 1.18 0h13.65C15.47 0 16 .51 16 1.15v13.7c0 .64-.53 1.15-1.18 1.15H1.18C.53 16 0 15.49 0 14.85V1.15zM4.94 13.4V6.17H2.54v7.23h2.4zM3.74 5.19c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zM13.55 13.4V9.35c0-2.22-1.19-3.25-2.77-3.25-1.28 0-1.85.7-2.16 1.19v-1.02h-2.4c.03.68 0 7.23 0 7.23h2.4V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.24-.88.87 0 1.22.66 1.22 1.63v3.88h2.39z"/></svg></a>
       </div>
     </section>
 
     <!-- ============ PUBLICATIONS ============ -->
-    <section id="research" class="panel">
-      <p class="eyebrow">Research</p>
-      <h2 class="section-heading">Research</h2>
-      <p class="section-sub">Publications</p>
+    <section data-panel="publications" class="panel">
+      <h1 class="post-title">Publications</h1>
+      <p class="post-description">Publications in reversed chronological order, followed by awards and other contributions.</p>
+      <p>You can also check out my publications on <a href="https://scholar.google.com/citations?user=NpixF2MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
 
-      <div class="card">
-        <h3>HateBRXplain: A Benchmark Dataset with Human-Annotated Rationales for Explainable Hate Speech Detection in Brazilian Portuguese</h3>
-        <span class="meta">I. Salles, F. Vargas, F. Benevenuto</span>
-        <span class="meta">Proceedings of the 31st International Conference on Computational Linguistics (COLING), 2025</span>
-        <a class="pub-link" href="https://aclanthology.org/2025.coling-main.446/" target="_blank" rel="noopener">Read more →</a>
+      <div class="publications">
+          <div class="pub-year">
+            <h2 class="year">2025</h2>
+            <ol class="bibliography">
+            <li class="pub"><div class="pub-abbr"><abbr>COLING</abbr></div><div class="pub-body"><div class="title">HateBRXplain: A Benchmark Dataset with Human-Annotated Rationales for Explainable Hate Speech Detection in Brazilian Portuguese</div><div class="author"><em class="me">I. Salles</em>, F. Vargas, F. Benevenuto</div><div class="periodical"><em>Proceedings of the 31st International Conference on Computational Linguistics (COLING), 2025</em></div><div class="links"><a class="btn-sm" href="https://aclanthology.org/2025.coling-main.446/" target="_blank" rel="noopener">Link</a><a class="btn-sm" href="https://github.com/isadorasalles/HateBRXplain" target="_blank" rel="noopener">Code</a></div></div></li>
+            </ol>
+          </div>
+          <div class="pub-year">
+            <h2 class="year">2024</h2>
+            <ol class="bibliography">
+            <li class="pub"><div class="pub-abbr"><abbr>AIED</abbr></div><div class="pub-body"><div class="title">Interpret3C: Interpretable Student Clustering Through Individualized Feature Selection</div><div class="author"><em class="me">I. Salles</em>, P. Mejia-Domenzain, V. Swamy, J. Blackwell, T. Käser</div><div class="periodical"><em>International Conference on Artificial Intelligence in Education, 2024</em></div><div class="links"><a class="btn-sm" href="https://doi.org/10.1007/978-3-031-64315-6_35" target="_blank" rel="noopener">Link</a><a class="btn-sm" href="https://github.com/epfl-ml4ed/interpretable-clustering" target="_blank" rel="noopener">Code</a></div></div></li>
+            <li class="pub"><div class="pub-abbr"><abbr>FEVER</abbr></div><div class="pub-body"><div class="title">Improving Explainable Fact-Checking via Sentence-Level Factual Reasoning</div><div class="author">F. Vargas, <em class="me">I. Salles</em>, D. Alves, A. Agrawal, T. A. S. Pardo, F. Benevenuto</div><div class="periodical"><em>Proceedings of the Seventh Fact Extraction and VERification Workshop (FEVER), 2024</em></div><div class="links"><a class="btn-sm" href="https://doi.org/10.18653/v1/2024.fever-1.23" target="_blank" rel="noopener">Link</a></div></div></li>
+            </ol>
+          </div>
+          <div class="pub-year">
+            <h2 class="year">2022</h2>
+            <ol class="bibliography">
+            <li class="pub"><div class="pub-abbr"><abbr>SBBD</abbr></div><div class="pub-body"><div class="title">Detecção Automática de Desinformação Relacionada à Covid-19 no Brasil</div><div class="author">JMM. Couto, <em class="me">I. Salles</em>, B. Pimenta, S. Assis, L. Araújo, JCS. Reis, F. Benevenuto</div><div class="periodical"><em>Anais do XXXVII Simpósio Brasileiro de Bancos de Dados, 2022</em></div><div class="links"><a class="btn-sm" href="https://doi.org/10.5753/sbbd.2022.224326" target="_blank" rel="noopener">Link</a></div></div></li>
+            <li class="pub"><div class="pub-abbr"><abbr>JIDM</abbr></div><div class="pub-body"><div class="title">A Comprehensive Dataset of Brazilian Fact-Checking Stories</div><div class="author">I. Marques, <em class="me">I. Salles</em>, J. MM Couto, B. C Pimenta, S. Assis, J. CS Reis, A. PC da Silva, J. M de Almeida, F. Benevenuto</div><div class="periodical"><em>Journal of Information and Data Management, 2022</em></div><div class="links"><a class="btn-sm" href="https://sol.sbc.org.br/journals/index.php/jidm/article/view/2354" target="_blank" rel="noopener">Link</a></div></div></li>
+            <li class="pub"><div class="pub-abbr"><abbr>HT</abbr></div><div class="pub-body"><div class="title">Characterizing Sponsored Content in Facebook and Instagram</div><div class="author">E. A. Martins, <em class="me">I. Salles</em>, F. Benevenuto, O. Goussevskaia</div><div class="periodical"><em>Proceedings of the 33rd ACM Conference on Hypertext and Social Media, 52-63, 2022</em></div><div class="links"><a class="btn-sm" href="https://dl.acm.org/doi/abs/10.1145/3511095.3531289" target="_blank" rel="noopener">Link</a></div></div></li>
+            </ol>
+          </div>
+          <div class="pub-year">
+            <h2 class="year">2021</h2>
+            <ol class="bibliography">
+            <li class="pub"><div class="pub-abbr"><abbr>BRASNAM</abbr></div><div class="pub-body"><div class="title">Viés de Gênero em Biografias da Wikipédia em Português</div><div class="author"><em class="me">I. Salles</em>, G. L. Pappa</div><div class="periodical"><em>Proceedings of the 10th Brazilian Workshop on Social Network Analysis and Mining (BRASNAM), Porto Alegre, SBC, 2021</em></div><div class="links"><a class="btn-sm" href="https://sol.sbc.org.br/index.php/brasnam/article/view/16142" target="_blank" rel="noopener">Link</a></div></div></li>
+            </ol>
+          </div>
       </div>
 
-      <div class="card">
-        <h3>Interpret3C: Interpretable Student Clustering Through Individualized Feature Selection</h3>
-        <span class="meta">I. Salles, P. Mejia-Domenzain, V. Swamy, J. Blackwell, T. Käser</span>
-        <span class="meta">International Conference on Artificial Intelligence in Education, 2024</span>
-        <a class="pub-link" href="https://doi.org/10.1007/978-3-031-64315-6_35" target="_blank" rel="noopener">Read more →</a>
+      <h2 class="section-title clear">Awards</h2>
+      <div class="publications">
+        <ol class="bibliography plain-list">
+            <li class="pub"><div class="pub-abbr"><abbr class="award">AIED</abbr></div><div class="pub-body"><div class="title">Best Late Breaking Results Award</div><div class="meta">AIED, July 2024</div><div class="meta">Awarded to the publication “Interpret3C: Interpretable Student Clustering Through Individualized Feature Selection”</div></div></li>
+            <li class="pub"><div class="pub-abbr"><abbr class="award">Google</abbr></div><div class="pub-body"><div class="title">Google Latin America Research Award</div><div class="meta">January 2024</div><div class="meta">Research grant structured as an unrestricted gift — $8,500 USD / R$42,000 BRL</div></div></li>
+            <li class="pub"><div class="pub-abbr"><abbr class="award">BRASNAM</abbr></div><div class="pub-body"><div class="title">Outstanding Paper Honorable Mention</div><div class="meta">BRASNAM, July 2021</div><div class="meta">Awarded to the publication “Viés de Gênero em Biografias da Wikipédia em Português”</div></div></li>
+        </ol>
       </div>
 
-      <div class="card">
-        <h3>Improving Explainable Fact-Checking via Sentence-Level Factual Reasoning</h3>
-        <span class="meta">F. Vargas, I. Salles, D. Alves, A. Agrawal, T. A. S. Pardo, F. Benevenuto</span>
-        <span class="meta">Proceedings of the Seventh Fact Extraction and VERification Workshop (FEVER), 2024</span>
-        <a class="pub-link" href="https://doi.org/10.18653/v1/2024.fever-1.23" target="_blank" rel="noopener">Read more →</a>
-      </div>
-
-      <div class="card">
-        <h3>Detecção Automática de Desinformação Relacionada à Covid-19 no Brasil</h3>
-        <span class="meta">JMM. Couto, I. Salles, B. Pimenta, S. Assis, L. Araújo, JCS. Reis, F. Benevenuto</span>
-        <span class="meta">Anais do XXXVII Simpósio Brasileiro de Bancos de Dados, 2022</span>
-        <a class="pub-link" href="https://doi.org/10.5753/sbbd.2022.224326" target="_blank" rel="noopener">Read more →</a>
-      </div>
-
-      <div class="card">
-        <h3>A Comprehensive Dataset of Brazilian Fact-Checking Stories</h3>
-        <span class="meta">I. Marques, I. Salles, J. MM Couto, B. C Pimenta, S. Assis, J. CS Reis, A. PC da Silva, J. M de Almeida, F. Benevenuto</span>
-        <span class="meta">Journal of Information and Data Management, 2022</span>
-        <a class="pub-link" href="https://sol.sbc.org.br/journals/index.php/jidm/article/view/2354" target="_blank" rel="noopener">Read more →</a>
-      </div>
-
-      <div class="card">
-        <h3>Characterizing Sponsored Content in Facebook and Instagram</h3>
-        <span class="meta">E. A. Martins, I. Salles, F. Benevenuto, O. Goussevskaia</span>
-        <span class="meta">Proceedings of the 33rd ACM Conference on Hypertext and Social Media, 52-63, 2022</span>
-        <a class="pub-link" href="https://dl.acm.org/doi/abs/10.1145/3511095.3531289" target="_blank" rel="noopener">Read more →</a>
-      </div>
-
-      <div class="card">
-        <h3>Viés de Gênero em Biografias da Wikipédia em Português</h3>
-        <span class="meta">I. Salles, G. L. Pappa</span>
-        <span class="meta">Proceedings of the 10th Brazilian Workshop on Social Network Analysis and Mining (BRASNAM), Porto Alegre, SBC, 2021</span>
-        <a class="pub-link" href="https://sol.sbc.org.br/index.php/brasnam/article/view/16142" target="_blank" rel="noopener">Read more →</a>
-      </div>
-
-      <p class="card-group-label">Awards</p>
-
-      <div class="card">
-        <h3>Best Late Breaking Results Award</h3>
-        <span class="meta">AIED, July 2024</span>
-        <span class="meta">Awarded to the publication “Interpret3C: Interpretable Student Clustering Through Individualized Feature Selection”</span>
-      </div>
-
-      <div class="card">
-        <h3>Google Latin America Research Award</h3>
-        <span class="meta">January 2024</span>
-        <span class="meta">Research grant structured as an unrestricted gift — $8,500 USD / R$42,000 BRL</span>
-      </div>
-
-      <div class="card">
-        <h3>Outstanding Paper Honorable Mention</h3>
-        <span class="meta">BRASNAM, July 2021</span>
-        <span class="meta">Awarded to the publication “Viés de Gênero em Biografias da Wikipédia em Português”</span>
-      </div>
-
-      <p class="card-group-label">Other Contributions</p>
-
-      <div class="card plain">
-        <h3>HateBRMoralXplain — dataset annotation</h3>
-        <span class="meta">Contributed to the human annotation of the HateBRMoralXplain dataset (acknowledged contributor, not an author)</span>
-        <span class="meta">In: F. Vargas, J. Trager, D. Alves, M. Guida, S. Thapa, B. Atil, D. Dementieva, A. Smart, A. Agrawal. "Self-Explaining Hate Speech Detection with Moral Rationales." Findings of the Association for Computational Linguistics: ACL 2026</span>
-        <a class="pub-link" href="https://aclanthology.org/2026.findings-acl.1704.pdf" target="_blank" rel="noopener">Read more →</a>
+      <h2 class="section-title">Other Contributions</h2>
+      <div class="publications">
+        <ol class="bibliography plain-list">
+            <li class="pub"><div class="pub-abbr"><abbr class="">ACL</abbr></div><div class="pub-body"><div class="title">HateBRMoralXplain — dataset annotation</div><div class="meta">Contributed to the human annotation of the HateBRMoralXplain dataset (acknowledged contributor, not an author)</div><div class="meta">In: F. Vargas, J. Trager, D. Alves, M. Guida, S. Thapa, B. Atil, D. Dementieva, A. Smart, A. Agrawal. "Self-Explaining Hate Speech Detection with Moral Rationales." Findings of the Association for Computational Linguistics: ACL 2026</div><div class="links"><a class="btn-sm" href="https://aclanthology.org/2026.findings-acl.1704.pdf" target="_blank" rel="noopener">Link</a></div></div></li>
+        </ol>
       </div>
     </section>
 
-    <!-- ============ HOBBIES ============ -->
-    <section id="hobbies" class="panel">
+    <!-- ============ CV ============ -->
+    <section data-panel="cv" class="panel">
+      <a class="cv-download" href="Isadora-Salles-CV.pdf" target="_blank" rel="nofollow noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg><span>Download CV (PDF)</span></a>
+
+      <div class="cv-card">
+        <h2 class="card-title">Education</h2>
+        <ul class="cv-list">
+            <li class="cv-item"><span class="cv-badge">Mar 2022 – Nov 2025</span><h3>MSc in Computer Science</h3><div class="cv-meta">Federal University of Minas Gerais (UFMG) — under the supervision of Prof. Doc. Fabrício Benevenuto</div></li>
+            <li class="cv-item"><span class="cv-badge">Aug 2017 – Feb 2022</span><h3>BSc in Computer Science</h3><div class="cv-meta">Federal University of Minas Gerais (UFMG)</div></li>
+            <li class="cv-item"><span class="cv-badge">2014 – 2016</span><h3>Electronics Technician</h3><div class="cv-meta">Federal Center for Technological Education of Minas Gerais (CEFET-MG)</div><div class="cv-meta">High School + technical course in Electronics</div></li>
+        </ul>
+      </div>
+
+      <div class="cv-card">
+        <h2 class="card-title">Work &amp; Academic Experience</h2>
+        <ul class="cv-list">
+            <li class="cv-item"><span class="cv-badge">Feb 2025 &ndash; Present</span><h3>Data Scientist</h3><div class="cv-meta"><a href="https://www.kunumi.com/br" target="_blank" rel="noopener">Kunumi</a></div>
+              <details class="exp-details"><summary><span class="label-more">Read more</span><span class="label-less">Read less</span></summary><p>Applying machine learning to real-world financial problems such as credit risk, collections, wage prediction and advance billing. Experience ranges from classical models like LightGBM to foundation models for sequential financial data, taking projects from pilot to production deployment with clients.</p></details></li>
+            <li class="cv-item"><span class="cv-badge">Jul 2023 – Sept 2023</span><h3>Research Intern</h3><div class="cv-meta">Swiss Federal Institute of Technology Lausanne (EPFL)</div>
+              <details class="exp-details"><summary><span class="label-more">Read more</span><span class="label-less">Read less</span></summary><p>I collaborated with the <a href="https://www.epfl.ch/labs/ml4ed/" target="_blank" rel="noopener">Machine Learning for Education (ML4ED)</a> laboratory on a project that centered around enhancing the explainability of clustering. In this project, we leveraged student data to cluster their behaviors effectively. Our approach involved employing a discriminator neural network with a rigorous sparsity criterion to dynamically select a subset of crucial features for each student. Subsequently, we conducted experiments using clustering techniques on this reduced feature set and evaluated the interpretability of the resulting clusters. This work resulted in the paper &ldquo;Interpret3C: Interpretable Student Clustering Through Individualized Feature Selection,&rdquo; written during this research internship in collaboration with ML4ED laboratory.</p></details></li>
+            <li class="cv-item"><span class="cv-badge">Aug 2022 – Jan 2023</span><h3>Research Intern</h3><div class="cv-meta">Max Planck Institute for Software Systems (MPI-SWS)</div>
+              <details class="exp-details"><summary><span class="label-more">Read more</span><span class="label-less">Read less</span></summary><p>I conducted research in the field of Reinforcement Learning, specifically focused on detecting misinformation. This research was carried out in collaboration with the <a href="https://machineteaching.mpi-sws.org/" target="_blank" rel="noopener">Machine Teaching Group</a> at the Max Planck Institute for Software Systems (MPI-SWS) under the guidance of Adish Singla.</p></details></li>
+            <li class="cv-item"><span class="cv-badge">Jan 2021 – Feb 2022</span><h3>Undergraduate Research Assistant</h3><div class="cv-meta">Federal University of Minas Gerais (UFMG)</div>
+              <details class="exp-details"><summary><span class="label-more">Read more</span><span class="label-less">Read less</span></summary><p>Research in Explainable Machine Learning for Fake News Detection and Polarization on Social Media under professor Fabrício Benevenuto.</p></details></li>
+            <li class="cv-item"><span class="cv-badge">Oct 2020 – Sept 2021</span><h3>Software Engineer Intern</h3><div class="cv-meta">Mobile Solution Technology</div>
+              <details class="exp-details"><summary><span class="label-more">Read more</span><span class="label-less">Read less</span></summary><p>I have been involved in the development of optical character recognition (OCR) software using computer vision techniques.</p></details></li>
+            <li class="cv-item"><span class="cv-badge">Apr 2018 – Jan 2021</span><h3>Undergraduate Research Assistant</h3><div class="cv-meta">Federal University of Minas Gerais (UFMG)</div>
+              <details class="exp-details"><summary><span class="label-more">Read more</span><span class="label-less">Read less</span></summary><p>I have gained experience in the field of Data Science and Machine Learning under the guidance of Professor Gisele Lobo Pappa. During this time, I have had the opportunity to work on projects in collaboration with the Brazil Ministry of Health and the Public Ministry of Minas Gerais.</p></details></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ OUTSIDE WORK ============ -->
+    <section data-panel="outside-work" class="panel">
+
 
       <!-- ---- level 1: hobbies overview ---- -->
       <div class="hobbies-view active" data-view="main">
-        <p class="eyebrow">Outside Work</p>
-        <h2 class="section-heading">Beyond Research</h2>
-        <p class="section-sub">A few things I care about outside of academic work.</p>
+        <h1 class="post-title">Outside Work</h1>
+        <p class="post-description">Non-CS related interests</p>
 
         <div class="hobby-grid">
 
-          <button class="hobby-card hobby-card-link" data-goto="hobbies/travel">
+          <button class="hobby-card hobby-card-link" data-goto="outside-work/travel">
             <div class="hobby-visual">
               <img src="images/hobbies/travel/sintra-pena-2-thumb.jpg" alt="Pena Palace, Sintra" style="width:100%;height:100%;object-fit:cover;">
             </div>
@@ -264,7 +198,7 @@
             </div>
           </button>
 
-          <button class="hobby-card hobby-card-link" data-goto="hobbies/forro">
+          <button class="hobby-card hobby-card-link" data-goto="outside-work/forro">
             <div class="hobby-visual">
               <img src="images/hobbies/forro/forro-itaunas-duo-colorful-1.jpg" alt="Dancing forro at TFD Itaunas" style="width:100%;height:100%;object-fit:cover;">
             </div>
@@ -279,13 +213,12 @@
 
       <!-- ---- level 2: list of trips ---- -->
       <div class="hobbies-view" data-view="travel-list">
-        <button class="hobbies-back" data-goto="hobbies">&larr; Back to Outside Work</button>
-        <p class="eyebrow">Travel</p>
-        <h2 class="section-heading">Trips</h2>
-        <p class="section-sub">A few trips I&rsquo;ve documented so far.</p>
+        <button class="hobbies-back" data-goto="outside-work">&larr; Back to Outside Work</button>
+        <h1 class="post-title">Travel</h1>
+        <p class="post-description">A few trips I&rsquo;ve documented so far.</p>
 
         <div class="trip-grid">
-          <button class="trip-card" data-goto="hobbies/travel/spain-portugal-paris">
+          <button class="trip-card" data-goto="outside-work/travel/spain-portugal-paris">
             <div class="trip-card-visual">
               <img src="images/hobbies/travel/sintra-pena-2-thumb.jpg" alt="Pena Palace, Sintra">
             </div>
@@ -299,11 +232,11 @@
 
       <!-- ---- level 3: trip detail ---- -->
       <div class="hobbies-view" data-view="travel-detail">
-        <button class="hobbies-back" data-goto="hobbies/travel">&larr; Back to Travel</button>
+        <button class="hobbies-back" data-goto="outside-work/travel">&larr; Back to Travel</button>
 
         <div class="travel-post" id="travel-post">
         <div class="detail-heading-row">
-          <h3 class="travel-post-title">Spain, Portugal &amp; Paris</h3>
+          <h1 class="post-title travel-post-title">Spain, Portugal &amp; Paris</h1>
           <span class="detail-date">May 2026</span>
         </div>
         <p class="travel-intro">My biggest trip abroad so far: 16 days across seven cities, planned from start to finish and taken with a close friend, the first time I left Brazil for Europe purely on vacation. It was also her birthday and her first trip abroad, which made sharing every one of these places with her even more special. We started in Porto, with its tiled facades and the Clérigos Tower, then Madrid’s Almudena Cathedral and Royal Palace, and on to Seville, the city I was most excited to visit, and it exceeded every expectation: the Moorish gardens of the Real Alcázar felt like walking straight into Game of Thrones, and the Plaza de España was as grand as I’d imagined. Barcelona was a delight too, with the Gothic Quarter and Park Güell, swimming in the Mediterranean again, and seeing the Sagrada Família from the inside. In Paris, Montmartre, my favorite neighborhood there, became my friend’s favorite as well. We closed the trip in Lisbon’s steep, lantern-lit streets and the fairy-tale Pena Palace up in Sintra.</p>
@@ -363,15 +296,14 @@
 
       <!-- ---- forro: level 2, list ---- -->
       <div class="hobbies-view" data-view="forro-list">
-        <button class="hobbies-back" data-goto="hobbies">&larr; Back to Outside Work</button>
-        <p class="eyebrow">Forr&oacute; Dance</p>
-        <h2 class="section-heading">Forr&oacute; Dance</h2>
-        <p class="section-sub">Forr&oacute; is the music and dance style I love most and know best. I have been dancing it for over four years, and I currently teach at P&eacute; Descal&ccedil;o, a network of dance schools.</p>
+        <button class="hobbies-back" data-goto="outside-work">&larr; Back to Outside Work</button>
+        <h1 class="post-title">Forr&oacute; Dance</h1>
+        <p class="post-lead">Forr&oacute; is the music and dance style I love most and know best. I have been dancing it for over four years, and I currently teach at P&eacute; Descal&ccedil;o, a network of dance schools.</p>
 
         <p class="travel-intro">Forr&oacute; is a genre of Brazilian music and partner dance that comes from the Northeast of Brazil, closely tied to the Festas Juninas held every June. It is traditionally played by a trio of accordion, zabumba drum and triangle. Today it is popular all over the country, with festivals, dance schools and competitions dedicated to it.</p>
 
         <div class="trip-grid">
-          <button class="trip-card" data-goto="hobbies/forro/red-necklace-exam">
+          <button class="trip-card" data-goto="outside-work/forro/red-necklace-exam">
             <div class="trip-card-visual">
               <img src="images/hobbies/forro/forro-red-necklace-exam.jpg" alt="Aerial move at the red necklace exam">
             </div>
@@ -381,7 +313,7 @@
             </div>
           </button>
 
-          <button class="trip-card" data-goto="hobbies/forro/itaunas-tfd">
+          <button class="trip-card" data-goto="outside-work/forro/itaunas-tfd">
             <div class="trip-card-visual">
               <img src="images/hobbies/forro/forro-itaunas-duo-colorful-1.jpg" alt="Dancing forro at TFD Itaunas">
             </div>
@@ -395,10 +327,10 @@
 
       <!-- ---- forro: level 3, detail ---- -->
       <div class="hobbies-view" data-view="forro-detail">
-        <button class="hobbies-back" data-goto="hobbies/forro">&larr; Back to Forr&oacute; Dance</button>
+        <button class="hobbies-back" data-goto="outside-work/forro">&larr; Back to Forr&oacute; Dance</button>
 
         <div class="detail-heading-row">
-          <h3 class="travel-post-title">Torneio Forr&oacute; Dan&ccedil;a 2025, Ita&uacute;nas ES</h3>
+          <h1 class="post-title travel-post-title">Torneio Forr&oacute; Dan&ccedil;a 2025, Ita&uacute;nas ES</h1>
           <span class="detail-date">July 2025</span>
         </div>
         <p class="travel-intro">Forr&oacute; is one of my favorite things to dance. In 2025 I competed with my partner Gabriel Galego at the Torneio Forr&oacute; Dan&ccedil;a (TFD) in Ita&uacute;nas, Esp&iacute;rito Santo, the biggest forr&oacute; festival in Brazil, and we won first place in the amateur category.</p>
@@ -425,10 +357,10 @@
 
       <!-- ---- forro: level 3, red level exam ---- -->
       <div class="hobbies-view" data-view="forro-red-exam">
-        <button class="hobbies-back" data-goto="hobbies/forro">&larr; Back to Forr&oacute; Dance</button>
+        <button class="hobbies-back" data-goto="outside-work/forro">&larr; Back to Forr&oacute; Dance</button>
 
         <div class="detail-heading-row">
-          <h3 class="travel-post-title">First Red Necklace Exam</h3>
+          <h1 class="post-title travel-post-title">First Red Necklace Exam</h1>
           <span class="detail-date">September 26, 2026</span>
         </div>
 
@@ -441,33 +373,15 @@
         </div>
       </div>
 
+    
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section id="contact" class="panel">
-      <p class="eyebrow">Get in touch</p>
-      <h2 class="section-heading">Contact</h2>
-      <p class="section-sub">Feel free to reach out.</p>
+  </div>
+</main>
 
-      <div class="card plain">
-        <p>The best way to reach me is by <a href="mailto:isadora.alves.salles@gmail.com">email</a>. You can also find me on the links below.</p>
-      </div>
-
-      <div class="contact-row">
-        <a class="icon-badge on-light" href="https://github.com/isadorasalles" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-        <a class="icon-badge on-light" href="https://www.linkedin.com/in/isadora-salles-b8942016b/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .51.53 0 1.18 0h13.65C15.47 0 16 .51 16 1.15v13.7c0 .64-.53 1.15-1.18 1.15H1.18C.53 16 0 15.49 0 14.85V1.15zM4.94 13.4V6.17H2.54v7.23h2.4zM3.74 5.19c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zM13.55 13.4V9.35c0-2.22-1.19-3.25-2.77-3.25-1.28 0-1.85.7-2.16 1.19v-1.02h-2.4c.03.68 0 7.23 0 7.23h2.4V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.24-.88.87 0 1.22.66 1.22 1.63v3.88h2.39z"/></svg></a>
-        <a class="icon-badge on-light" href="https://scholar.google.com/citations?user=NpixF2MAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L4.24 12 12 7.5l7.76 4.5L12 16.5zM5 13.18v4.34c0 1.1 3.14 2.48 7 2.48s7-1.38 7-2.48v-4.34l-7 3.82-7-3.82z"/></svg></a>
-      </div>
-
-      <div class="btn-row">
-        <a class="btn" href="CV_Isadora.pdf" target="_blank" rel="nofollow noopener">Download CV</a>
-      </div>
-
-      <p class="footnote">© 2026 Isadora Salles</p>
-    </section>
-
-  </main>
-</div>
+<footer class="site-footer">
+  <div class="container">&copy; Copyright 2026 Isadora Salles. Layout inspired by <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a>.</div>
+</footer>
 
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" aria-label="Close">&times;</button>
@@ -479,6 +393,6 @@
   </div>
 </div>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261129c"></script>
 </body>
 </html>
